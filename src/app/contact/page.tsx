@@ -1,8 +1,17 @@
+import ContactHero from "@/components/sections/contact/ContactHero";
+import ContactInfo from "@/components/sections/contact/ContactInfo";
+import ContactForm from "@/components/sections/contact/ContactForm";
+import FAQ from "@/components/sections/contact/FAQ";
+import ContactCTA from "@/components/sections/contact/ContactCTA";
+
 export default function ContactPage() {
   return (
-    <section className="max-w-6xl mx-auto px-6 py-24">
-      <h1 className="text-4xl font-bold mb-4">Contact</h1>
-      <p className="text-gray-500">Contact page content goes here.</p>
-    </section>
+    <>
+      <ContactHero />
+      <ContactInfo />
+      <ContactForm />
+      <FAQ />
+      <ContactCTA />
+    </>
   );
 }

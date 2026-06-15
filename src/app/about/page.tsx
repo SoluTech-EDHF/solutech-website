@@ -1,8 +1,19 @@
+import AboutHero from "@/components/sections/about/AboutHero";
+import OurStory from "@/components/sections/about/OurStory";
+import MissionVision from "@/components/sections/about/MissionVision";
+import CoreValues from "@/components/sections/about/CoreValues";
+import Team from "@/components/sections/about/Team";
+import WhyChooseUs from "@/components/sections/about/WhyChooseUs";
+
 export default function AboutPage() {
   return (
-    <section className="max-w-6xl mx-auto px-6 py-24">
-      <h1 className="text-4xl font-bold mb-4">About</h1>
-      <p className="text-gray-500">About page content goes here.</p>
-    </section>
+    <>
+      <AboutHero />
+      <OurStory />
+      <MissionVision />
+      <CoreValues />
+      <Team />
+      <WhyChooseUs />
+    </>
   );
 }
