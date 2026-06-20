@@ -33,6 +33,7 @@ export default function Team() {
                     src={member.image}
                     alt={member.name}
                     fill
+                    sizes="144px"
                     className="object-cover"
                   />
                 </div>

@@ -10,7 +10,8 @@ export default function Logo() {
         width={80}
         height={40}
         priority
-        className="w-14 h-auto md:w-20"
+        style={{ width: "auto" }}
+        className="h-10 md:h-12"
       />
     </Link>
   );

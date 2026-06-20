@@ -17,6 +17,7 @@ export const metadata: Metadata = {
     "technology solutions", "web development", "skills training", "UI/UX design",
     "digital consulting", "Lagos", "Nigeria", "software company",
   ],
+  metadataBase: new URL("https://solutech.com"),
   icons: { icon: "/images/logo.svg" },
   openGraph: {
     type: "website",

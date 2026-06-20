@@ -61,6 +61,7 @@ export default function TrainingPrograms() {
             src="/images/training-programs.jpg"
             alt="Professional Training Programs"
             fill
+            sizes="(max-width: 768px) 100vw, 40vw"
             className="object-cover"
           />
         </div>

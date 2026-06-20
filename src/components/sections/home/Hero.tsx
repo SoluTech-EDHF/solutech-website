@@ -8,6 +8,7 @@ export default function Hero() {
         src="/images/hero-bg.jpg"
         alt="Hero background"
         fill
+        sizes="100vw"
         className="object-cover"
         priority
       />

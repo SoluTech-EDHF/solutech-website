@@ -16,6 +16,7 @@ export default function TechSolutions() {
             src="/images/tech-solutions.png"
             alt="Complete Technology Solutions"
             fill
+            sizes="(max-width: 768px) 100vw, 50vw"
             className="object-cover"
           />
         </div>
