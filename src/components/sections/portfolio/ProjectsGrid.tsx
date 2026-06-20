@@ -1,3 +1,5 @@
+import Image from "next/image";
+
 const projects = [
   {
     category: "Web Development",
@@ -5,6 +7,7 @@ const projects = [
     description:
       "A platform that believes in getting what you need should be fast, simple, and stress-free. Founded with a mission to make everyday life easier, we connect people with the products, services, and essentials they rely on delivered straight to their door with speed and care.",
     tags: ["Frontend", "UI/UX", "Backend"],
+    image: "/images/portfolio/logistics.jpg",
   },
   {
     category: "On-Site",
@@ -12,6 +15,7 @@ const projects = [
     description:
       "Comprehensive training programs designed to upskill your individuals in the latest technologies and best practices.",
     tags: ["Frontend", "UI/UX", "Backend"],
+    image: "/images/portfolio/training-platform.png",
   },
 ];
 
@@ -24,10 +28,15 @@ export default function ProjectsGrid() {
             key={project.title}
             className="border border-gray-200 rounded-2xl overflow-hidden flex flex-col"
           >
-            {/* Image placeholder — swap for <Image> later */}
-            <div className="w-full aspect-[16/9] bg-gray-300 shrink-0" />
+            <div className="relative w-full aspect-[16/9]">
+              <Image
+                src={project.image}
+                alt={project.title}
+                fill
+                className="object-cover"
+              />
+            </div>
 
-            {/* Content */}
             <div className="p-6 flex flex-col gap-3 flex-1">
               <span className="text-base font-semibold text-[#006D5B]">
                 {project.category}
@@ -37,7 +46,6 @@ export default function ProjectsGrid() {
                 {project.description}
               </p>
 
-              {/* Tags */}
               <div className="flex flex-wrap gap-2 pt-2">
                 {project.tags.map((tag) => (
                   <span

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 
 const quickLinks = [
   { label: "Home", href: "/" },
@@ -7,6 +8,7 @@ const quickLinks = [
   { label: "Portfolio", href: "/portfolio" },
   { label: "Contact", href: "/contact" },
 ];
+
 
 function FooterLogo() {
   return (
@@ -66,8 +68,13 @@ export default function Footer() {
         {/* Partner */}
         <div>
           <h4 className="text-base font-semibold mb-4">Partner</h4>
-          {/* Partner logo placeholder — swap for <Image> later */}
-          <div className="w-10 h-10 rounded-full bg-white/20" />
+          <Image
+            src="/images/edhflogo.jpg"
+            alt="Partner logo"
+            width={40}
+            height={40}
+            className="rounded-full object-cover"
+          />
         </div>
       </div>
 

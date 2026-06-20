@@ -1,10 +1,16 @@
 import Link from "next/link";
+import Image from "next/image";
 
 export default function Hero() {
   return (
     <section className="relative w-full min-h-[520px] md:min-h-[600px] flex items-center justify-center overflow-hidden">
-      {/* Image placeholder — swap for <Image> later */}
-      <div className="absolute inset-0 bg-gray-800" />
+      <Image
+        src="/images/hero-bg.jpg"
+        alt="Hero background"
+        fill
+        className="object-cover"
+        priority
+      />
       {/* Dark overlay */}
       <div className="absolute inset-0 bg-black/60" />
 

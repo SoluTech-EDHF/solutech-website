@@ -1,3 +1,4 @@
+import AnimateOnScroll from "@/components/AnimateOnScroll";
 import Hero from "@/components/sections/home/Hero";
 import WhatWeOffer from "@/components/sections/home/WhatWeOffer";
 import Stats from "@/components/sections/home/Stats";
@@ -8,10 +9,10 @@ export default function HomePage() {
   return (
     <>
       <Hero />
-      <WhatWeOffer />
-      <Stats />
-      <TechSolutions />
-      <CTA />
+      <AnimateOnScroll><WhatWeOffer /></AnimateOnScroll>
+      <AnimateOnScroll><Stats /></AnimateOnScroll>
+      <AnimateOnScroll><TechSolutions /></AnimateOnScroll>
+      <AnimateOnScroll><CTA /></AnimateOnScroll>
     </>
   );
 }

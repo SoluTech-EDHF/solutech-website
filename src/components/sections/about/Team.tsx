@@ -1,19 +1,20 @@
+import Image from "next/image";
+
 const team = [
-  { name: "Grace Babafemi", role: "CEO & Founder", title: "Full Stack Developer" },
-  { name: "Priscilla Ijomah", role: "CO Founder", title: "Product Designer" },
-  { name: "Ibrahim Olanrewaju", role: "CO Founder", title: "Backend Developer" },
-  { name: "Sanni Fortune", role: "CO Founder", title: "Full Stack Developer" },
-  { name: "Fortune Aladetan", role: "CO Founder", title: "Full Stack Developer" },
-  { name: "Christiana.O. Omole", role: "CO Founder", title: "Product Designer" },
-  { name: "Ifeoluwa Adenekan", role: "CO Founder", title: "Strategic & Communication Officer" },
-  { name: "Omotolani A.", role: "CO Founder", title: "Full Stack Developer" },
+  { name: "Grace Babafemi", role: "CEO & Founder", title: "Full Stack Developer", image: "/images/team/grace-babafemi.png" },
+  { name: "Priscilla Ijomah", role: "CO Founder", title: "Product Designer", image: "/images/team/priscilla-ijomah.jpg" },
+  { name: "Ibrahim Olanrewaju", role: "CO Founder", title: "Backend Developer", image: "/images/team/ibraham-olanrewaju.png" },
+  { name: "Sanni Fortune", role: "CO Founder", title: "Full Stack Developer", image: "/images/team/sanni-fortune.png" },
+  { name: "Fortune Aladetan", role: "CO Founder", title: "Full Stack Developer", image: null },
+  { name: "Christiana.O. Omole", role: "CO Founder", title: "Product Designer", image: "/images/team/christiana-o-omole.png" },
+  { name: "Ifeoluwa Adenekan", role: "CO Founder", title: "Strategic & Communication Officer", image: "/images/team/ifeoluwa-adenekan.png" },
+  { name: "Omotolani Adele", role: "CO Founder", title: "Full Stack Developer", image: "/images/team/omotalni-adele.png" },
 ];
 
 export default function Team() {
   return (
     <section className="bg-white py-20 px-6">
       <div className="max-w-6xl mx-auto">
-        {/* Heading */}
         <div className="text-center mb-14">
           <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-2">
             Meet Our Leadership Team
@@ -23,12 +24,21 @@ export default function Team() {
           </p>
         </div>
 
-        {/* Grid — 2 cols on mobile, 4 on desktop */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-x-6 gap-y-12">
           {team.map((member) => (
             <div key={member.name} className="flex flex-col items-center text-center gap-4">
-              {/* Avatar placeholder — swap for <Image> later */}
-              <div className="w-36 h-36 rounded-full bg-gray-300 shrink-0" />
+              {member.image ? (
+                <div className="relative w-36 h-36 rounded-full overflow-hidden shrink-0">
+                  <Image
+                    src={member.image}
+                    alt={member.name}
+                    fill
+                    className="object-cover"
+                  />
+                </div>
+              ) : (
+                <div className="w-36 h-36 rounded-full bg-gray-200 shrink-0" />
+              )}
               <div>
                 <p className="text-base font-bold text-gray-900">{member.name}</p>
                 <p className="text-sm font-semibold text-[#9967CC] mt-1">{member.role}</p>

@@ -1,3 +1,5 @@
+import Image from "next/image";
+
 export default function OurStory() {
   return (
     <section className="bg-white py-20 px-6">
@@ -27,8 +29,14 @@ export default function OurStory() {
           </div>
         </div>
 
-        {/* Image placeholder — swap for <Image> later */}
-        <div className="w-full md:w-1/2 aspect-[4/3] bg-gray-300 rounded-lg shrink-0" />
+        <div className="relative w-full md:w-1/2 aspect-[4/3] rounded-lg overflow-hidden shrink-0">
+          <Image
+            src="/images/about-story.jpg"
+            alt="Our Story"
+            fill
+            className="object-cover"
+          />
+        </div>
       </div>
     </section>
   );

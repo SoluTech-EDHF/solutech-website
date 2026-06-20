@@ -1,9 +1,10 @@
 import Link from "next/link";
+import Image from "next/image";
 
 const CheckIcon = () => (
   <svg className="shrink-0 mt-0.5" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9967CC" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-    <circle cx="12" cy="12" r="10" />
-    <polyline points="9 12 11 14 15 10" />
+    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+    <polyline points="22 4 12 14.01 9 11.01" />
   </svg>
 );
 
@@ -25,7 +26,7 @@ const programs = [
 export default function TrainingPrograms() {
   return (
     <section className="bg-white py-20 px-6">
-      <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-center gap-14">
+      <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-start gap-14">
         {/* Text */}
         <div className="w-full md:w-1/2">
           <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-4">
@@ -55,8 +56,14 @@ export default function TrainingPrograms() {
           </Link>
         </div>
 
-        {/* Image placeholder — swap for <Image> later */}
-        <div className="w-full md:w-1/2 aspect-[4/3] bg-gray-300 rounded-lg shrink-0" />
+        <div className="relative w-full md:w-2/5 aspect-[4/5] rounded-lg overflow-hidden shrink-0">
+          <Image
+            src="/images/training-programs.jpg"
+            alt="Professional Training Programs"
+            fill
+            className="object-cover"
+          />
+        </div>
       </div>
     </section>
   );

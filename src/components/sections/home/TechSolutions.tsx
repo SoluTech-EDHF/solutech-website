@@ -1,3 +1,5 @@
+import Image from "next/image";
+
 const items = [
   "Web Application Development",
   "UI/UX Designs",
@@ -9,8 +11,14 @@ export default function TechSolutions() {
   return (
     <section className="bg-white py-20 px-6">
       <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-center gap-12">
-        {/* Image placeholder — swap for <Image> later */}
-        <div className="w-full md:w-1/2 aspect-[4/3] bg-gray-800 rounded-lg shrink-0" />
+        <div className="relative w-full md:w-1/2 aspect-[4/3] rounded-lg overflow-hidden shrink-0">
+          <Image
+            src="/images/tech-solutions.png"
+            alt="Complete Technology Solutions"
+            fill
+            className="object-cover"
+          />
+        </div>
 
         {/* Text */}
         <div className="w-full md:w-1/2">
@@ -35,8 +43,8 @@ export default function TechSolutions() {
                   strokeLinecap="round"
                   strokeLinejoin="round"
                 >
-                  <circle cx="12" cy="12" r="10" />
-                  <polyline points="9 12 11 14 15 10" />
+                  <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                  <polyline points="22 4 12 14.01 9 11.01" />
                 </svg>
                 {item}
               </li>

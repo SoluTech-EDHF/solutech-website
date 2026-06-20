@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Logo from "@/components/Logo";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 
@@ -11,26 +12,6 @@ const links = [
   { label: "Portfolio", href: "/portfolio" },
   { label: "Contact", href: "/contact" },
 ];
-
-function Logo() {
-  return (
-    <Link href="/" className="flex items-center gap-2 shrink-0">
-      {/* Three-circle mark */}
-      <div className="relative w-[52px] h-[52px]">
-        {/* top-left purple */}
-        <span className="absolute top-0 left-0 w-[26px] h-[26px] rounded-full bg-[#9967CC]" />
-        {/* top-right teal */}
-        <span className="absolute top-0 right-0 w-[22px] h-[22px] rounded-full bg-[#006D5B]" />
-        {/* bottom-left purple */}
-        <span className="absolute bottom-0 left-0 w-[22px] h-[22px] rounded-full bg-[#9967CC]" />
-      </div>
-      {/* Wordmark */}
-      <span className="text-xl font-extrabold leading-tight tracking-tight text-gray-900">
-        Solu<br />Tech
-      </span>
-    </Link>
-  );
-}
 
 export default function Navbar() {
   const pathname = usePathname();
