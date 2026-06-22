@@ -1,0 +1,117 @@
+name: Deploy Pipeline
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+      
+jobs:
+ 
+  # ------------------------
+  # 2️⃣ MIRROR JOB
+  # ------------------------
+  mirror:
+    name: Mirror to Deploy Repo
+    needs: build
+    if: |
+      github.event_name == 'push' &&
+      (github.ref == 'refs/heads/main') &&
+      github.repository == 'SoluTech-EDHF/solutech-website'
+
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout source repo
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Verify DEPLOY_TOKEN exists
+        env:
+          TOKEN: ${{ secrets.DEPLOY_TOKEN }}
+        run: |
+          if [ -z "$TOKEN" ]; then
+            echo "::error::DEPLOY_TOKEN secret is empty or not set"
+            exit 1
+          fi
+          echo "DEPLOY_TOKEN is set"
+
+      - name: Configure Git
+        env:
+          REPO_USER: ${{ secrets.REPO_USER }}
+          REPO_EMAIL: ${{ secrets.REPO_EMAIL }}
+        run: |
+          # Check if they are empty
+          if [ -z "$REPO_USER" ]; then echo "USER is EMPTY"; else echo "USER is set"; fi
+          if [ -z "$REPO_EMAIL" ]; then echo "EMAIL is EMPTY"; else echo "EMAIL is set"; fi
+
+          # Reveal only the first 3 characters to verify it's the right account
+          echo "User starts with: ${REPO_USER:0:3}..."
+          echo "Email starts with: ${REPO_EMAIL:0:3}..."
+
+          git config --global user.name "${REPO_USER}"
+          git config --global user.email "${REPO_EMAIL}"
+
+      - name: Test Token Connection
+        env:
+          TOKEN: ${{ secrets.DEPLOY_TOKEN }}
+        run: |
+          curl -H "Authorization: token $TOKEN" https://api.github.com/repos/SoluTech-Deploy/EDHF-Logistics-FE-Deploy
+
+      - name: Push to deploy repo
+        env:
+          TOKEN: ${{ secrets.DEPLOY_TOKEN }}
+        run: |
+          # 1. CRITICAL: Clear the internal GitHub Actions auth header
+          # This prevents the default GITHUB_TOKEN from overriding your PAT
+          git config --unset-all http.https://github.com/.extraheader || true
+
+          # 2. Remove remote if it exists (prevents error on retries)
+          git remote remove deploy || true 
+
+          # 3. Add the remote with the token
+          git remote add deploy https://x-access-token:${TOKEN}@github.com/SoluTech-Deploy/EDHF-Logistics-FE-Deploy.git
+
+          # 4. This empty commit forces Vercel to see a new 'event'
+          git commit --allow-empty -m "CI Trigger: $(date)"
+
+          # 5. Use --force to overwrite the remote history
+          echo "Pushing to personal repo..."
+          git push deploy ${{ github.ref_name }} --force
+
+  # ------------------------
+  # 3️⃣ DEPLOY JOB
+  # ------------------------
+  deploy:
+    name: Trigger Vercel Deployment
+    needs: build
+    if: |
+      github.event_name == 'push' &&
+      (github.ref == 'refs/heads/main') &&
+      github.repository == 'SoluTech-Deploy/Solutech-Website-Deploy'
+
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Configure Git
+        env:
+          REPO_USER: ${{ secrets.REPO_USER }}
+          REPO_EMAIL: ${{ secrets.REPO_EMAIL }}
+        run: |
+          # Check if they are empty
+          if [ -z "$REPO_USER" ]; then echo "USER is EMPTY"; else echo "USER is set"; fi
+          if [ -z "$REPO_EMAIL" ]; then echo "EMAIL is EMPTY"; else echo "EMAIL is set"; fi
+
+          # Reveal only the first 3 characters to verify it's the right account
+          echo "User starts with: ${REPO_USER:0:3}..."
+          echo "Email starts with: ${REPO_EMAIL:0:3}..."
+
+          git config --global user.name "${REPO_USER}"
+          git config --global user.email "${REPO_EMAIL}"
+
+      - name: Create deployment for production
+        if: github.ref == 'refs/heads/main'
+        run: |
+          echo "Requesting Production Build..."
+          curl -i -X POST "${{ secrets.VERCEL_DEPLOY_HOOK_MAIN }}"
