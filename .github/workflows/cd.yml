@@ -73,7 +73,7 @@ jobs:
           git remote add deploy https://x-access-token:${TOKEN}@github.com/SoluTech-Deploy/Solutech-Website-Deploy.git
 
           # 4. This empty commit forces Vercel to see a new 'event'
-          git commit --allow-empty -m "CI Trigger: $(date)"
+          git commit --allow-empty -m "CD Trigger: $(date)"
 
           # 5. Use --force to overwrite the remote history
           echo "Pushing to personal repo..."
