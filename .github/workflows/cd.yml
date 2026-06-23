@@ -79,37 +79,3 @@ jobs:
           echo "Pushing to personal repo..."
           git push deploy ${{ github.ref_name }} --force
 
-  # ------------------------
-  # 3️⃣ DEPLOY JOB
-  # ------------------------
-  deploy:
-    name: Trigger Vercel Deployment
-    if: |
-      github.event_name == 'push' &&
-      (github.ref == 'refs/heads/main') &&
-      github.repository == 'SoluTech-Deploy/Solutech-Website-Deploy'
-
-    runs-on: ubuntu-latest
-
-    steps:
-      - name: Configure Git
-        env:
-          REPO_USER: ${{ secrets.REPO_USER }}
-          REPO_EMAIL: ${{ secrets.REPO_EMAIL }}
-        run: |
-          # Check if they are empty
-          if [ -z "$REPO_USER" ]; then echo "USER is EMPTY"; else echo "USER is set"; fi
-          if [ -z "$REPO_EMAIL" ]; then echo "EMAIL is EMPTY"; else echo "EMAIL is set"; fi
-
-          # Reveal only the first 3 characters to verify it's the right account
-          echo "User starts with: ${REPO_USER:0:3}..."
-          echo "Email starts with: ${REPO_EMAIL:0:3}..."
-
-          git config --global user.name "${REPO_USER}"
-          git config --global user.email "${REPO_EMAIL}"
-
-      - name: Create deployment for production
-        if: github.ref == 'refs/heads/main'
-        run: |
-          echo "Requesting Production Build..."
-          curl -i -X POST "${{ secrets.VERCEL_DEPLOY_HOOK_MAIN }}"
