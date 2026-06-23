@@ -56,7 +56,7 @@ jobs:
         env:
           TOKEN: ${{ secrets.DEPLOY_TOKEN }}
         run: |
-          curl -H "Authorization: token $TOKEN" https://api.github.com/repos/SoluTech-Deploy/EDHF-Logistics-FE-Deploy
+          curl -H "Authorization: token $TOKEN" https://api.github.com/repos/SoluTech-Deploy/Solutech-Website-Deploy
 
       - name: Push to deploy repo
         env:
@@ -70,7 +70,7 @@ jobs:
           git remote remove deploy || true 
 
           # 3. Add the remote with the token
-          git remote add deploy https://x-access-token:${TOKEN}@github.com/SoluTech-Deploy/EDHF-Logistics-FE-Deploy.git
+          git remote add deploy https://x-access-token:${TOKEN}@github.com/SoluTech-Deploy/Solutech-Website-Deploy.git
 
           # 4. This empty commit forces Vercel to see a new 'event'
           git commit --allow-empty -m "CI Trigger: $(date)"
