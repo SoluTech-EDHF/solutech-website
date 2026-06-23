@@ -13,7 +13,6 @@ jobs:
   # ------------------------
   mirror:
     name: Mirror to Deploy Repo
-    needs: build
     if: |
       github.event_name == 'push' &&
       (github.ref == 'refs/heads/main') &&
@@ -85,7 +84,6 @@ jobs:
   # ------------------------
   deploy:
     name: Trigger Vercel Deployment
-    needs: build
     if: |
       github.event_name == 'push' &&
       (github.ref == 'refs/heads/main') &&
