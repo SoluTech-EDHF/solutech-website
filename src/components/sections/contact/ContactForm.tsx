@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import type { ChangeEvent, FormEvent } from "react";
 
 const reasons = [
   "Web Development",
@@ -30,14 +31,46 @@ export default function ContactForm() {
     subject: "",
     message: "",
   });
+  const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
+  const [feedback, setFeedback] = useState("");
 
   const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
+    e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
   ) => setForm((f) => ({ ...f, [e.target.name]: e.target.value }));
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    // form submission logic goes here
+    setStatus("sending");
+    setFeedback("");
+
+    try {
+      const response = await fetch("https://formsubmit.co/solutech547@gmail.com", {
+        method: "POST",
+        headers: {
+          Accept: "application/json",
+        },
+        body: new FormData(e.currentTarget),
+      });
+
+      if (!response.ok) {
+        throw new Error("Failed to send message");
+      }
+
+      setStatus("success");
+      setFeedback("Thanks. Your message has been received, and we’ll get back to you within 24 hours.");
+      setForm({
+        fullName: "",
+        email: "",
+        phone: "",
+        service: "",
+        subject: "",
+        message: "",
+      });
+      e.currentTarget.reset();
+    } catch {
+      setStatus("error");
+      setFeedback("We couldn't send your message right now. Please try again or email solutech547@gmail.com directly.");
+    }
   };
 
   return (
@@ -52,7 +85,12 @@ export default function ContactForm() {
             Fill out the form below and we'll get back to you within 24 hours.
           </p>
 
-          <form onSubmit={handleSubmit} className="flex flex-col gap-5">
+          <form
+            action="https://formsubmit.co/solutech547@gmail.com"
+            method="POST"
+            onSubmit={handleSubmit}
+            className="flex flex-col gap-5"
+          >
             {/* Row 1 */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="flex flex-col gap-1.5">
@@ -151,14 +189,28 @@ export default function ContactForm() {
             {/* Submit */}
             <button
               type="submit"
+              disabled={status === "sending"}
               className="self-start inline-flex items-center gap-2 bg-[#006D5B] text-white px-6 py-3 rounded-xl text-base font-medium hover:bg-[#005a4a] transition-colors"
             >
-              Send Message
+              {status === "sending" ? "Sending..." : "Send Message"}
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <line x1="22" y1="2" x2="11" y2="13" />
                 <polygon points="22 2 15 22 11 13 2 9 22 2" />
               </svg>
             </button>
+
+            {feedback ? (
+              <p
+                aria-live="polite"
+                className={`rounded-lg px-4 py-3 text-sm font-medium ${
+                  status === "success"
+                    ? "bg-green-50 text-green-700"
+                    : "bg-red-50 text-red-700"
+                }`}
+              >
+                {feedback}
+              </p>
+            ) : null}
           </form>
         </div>
 
