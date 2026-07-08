@@ -46,7 +46,7 @@ export default function ContactForm() {
 
     try {
       const response = await fetch(
-        "https://formsubmit.co/ifecodes01@gmail.com",
+        "https://formsubmit.co/c033bea95f4eba6bac9cc6ff5509e929",
         {
           method: "POST",
           headers: {
@@ -71,8 +71,7 @@ export default function ContactForm() {
         message: "",
       });
       formElement.reset();
-    } catch (error) {
-      console.log("Contact form error", error)
+    } catch {
       setStatus("error");
       setFeedback("We couldn't send your message right now. Please try again or email solutech547@gmail.com directly.");
     }
