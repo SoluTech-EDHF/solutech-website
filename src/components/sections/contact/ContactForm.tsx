@@ -40,17 +40,21 @@ export default function ContactForm() {
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    const formElement = e.currentTarget;
     setStatus("sending");
     setFeedback("");
 
     try {
-      const response = await fetch("https://formsubmit.co/ifecodes01@gmail.com", {
-        method: "POST",
-        headers: {
-          Accept: "application/json",
+      const response = await fetch(
+        "https://formsubmit.co/ifecodes01@gmail.com",
+        {
+          method: "POST",
+          headers: {
+            Accept: "application/json",
+          },
+          body: new FormData(formElement),
         },
-        body: new FormData(e.currentTarget),
-      });
+      );
 
       if (!response.ok) {
         throw new Error("Failed to send message");
@@ -66,7 +70,7 @@ export default function ContactForm() {
         subject: "",
         message: "",
       });
-      e.currentTarget.reset();
+      formElement.reset();
     } catch (error) {
       console.log("Contact form error", error)
       setStatus("error");
