@@ -5,7 +5,7 @@ export default function ContactHero() {
         <h1 className="text-3xl sm:text-4xl font-extrabold mb-6">Contact Us</h1>
         <p className="text-lg sm:text-xl text-white/80 leading-relaxed">
           Have a project in mind or want to learn more about our services?
-          We'd love to hear from you.
+          We&apos;d love to hear from you.
         </p>
       </div>
     </section>

@@ -8,7 +8,7 @@ export default function PortfolioCTA() {
           Ready to Start Your Project?
         </h2>
         <p className="text-base text-white/80 leading-relaxed mb-10">
-          Let's create something amazing together. Get in touch with us today to
+          Let&apos;s create something amazing together. Get in touch with us today to
           discuss your ideas.
         </p>
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4">

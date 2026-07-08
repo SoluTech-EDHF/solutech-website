@@ -4,7 +4,7 @@ export default function PortfolioHero() {
       <div className="max-w-3xl mx-auto">
         <h1 className="text-3xl sm:text-4xl font-extrabold mb-6">Our Portfolio</h1>
         <p className="text-lg sm:text-xl text-white/80 leading-relaxed">
-          Explore our recent projects and see how we've helped businesses transform
+          Explore our recent projects and see how we&apos;ve helped businesses transform
           their digital presence.
         </p>
       </div>

@@ -8,7 +8,7 @@ export default function CTA() {
           Ready To Transform Your Business?
         </h2>
         <p className="text-base text-white/80 leading-relaxed mb-8">
-          Let's discuss how we can help you achieve your technology goals and
+          Let&apos;s discuss how we can help you achieve your technology goals and
           empower your team with the skill they need.
         </p>
         <Link

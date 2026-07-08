@@ -8,7 +8,7 @@ export default function ServicesCTA() {
           Ready to Get Started?
         </h2>
         <p className="text-base text-white/80 leading-relaxed mb-10">
-          Let's discuss your project or training needs and create a customized
+          Let&apos;s discuss your project or training needs and create a customized
           solution that works for you.
         </p>
         <Link
