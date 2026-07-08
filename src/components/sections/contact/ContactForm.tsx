@@ -67,7 +67,8 @@ export default function ContactForm() {
         message: "",
       });
       e.currentTarget.reset();
-    } catch {
+    } catch (error) {
+      console.log("Contact form error", error)
       setStatus("error");
       setFeedback("We couldn't send your message right now. Please try again or email solutech547@gmail.com directly.");
     }
