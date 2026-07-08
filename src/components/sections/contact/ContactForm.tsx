@@ -44,7 +44,7 @@ export default function ContactForm() {
     setFeedback("");
 
     try {
-      const response = await fetch("https://formsubmit.co/solutech547@gmail.com", {
+      const response = await fetch("https://formsubmit.co/ifecodes01@gmail.com", {
         method: "POST",
         headers: {
           Accept: "application/json",
