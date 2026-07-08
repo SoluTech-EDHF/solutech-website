@@ -33,16 +33,73 @@ export default function ContactForm() {
   });
   const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
   const [feedback, setFeedback] = useState("");
+  const [errors, setErrors] = useState<Partial<Record<keyof typeof form, string>>>({});
 
   const handleChange = (
     e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
-  ) => setForm((f) => ({ ...f, [e.target.name]: e.target.value }));
+  ) => {
+    const { name, value } = e.target;
+
+    setForm((currentForm) => ({ ...currentForm, [name]: value }));
+
+    if (name in errors) {
+      setErrors((currentErrors) => {
+        const nextErrors = { ...currentErrors };
+        delete nextErrors[name as keyof typeof form];
+        return nextErrors;
+      });
+    }
+  };
+
+  const validateForm = () => {
+    const nextErrors: Partial<Record<keyof typeof form, string>> = {};
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    const phonePattern = /^[0-9()+\-\s]{7,}$/;
+
+    if (!form.fullName.trim()) {
+      nextErrors.fullName = "Full name is required.";
+    }
+
+    if (!form.email.trim()) {
+      nextErrors.email = "Email address is required.";
+    } else if (!emailPattern.test(form.email.trim())) {
+      nextErrors.email = "Enter a valid email address.";
+    }
+
+    if (form.phone.trim() && !phonePattern.test(form.phone.trim())) {
+      nextErrors.phone = "Enter a valid phone number.";
+    }
+
+    if (!form.service) {
+      nextErrors.service = "Please select a service.";
+    }
+
+    if (!form.subject.trim()) {
+      nextErrors.subject = "Subject is required.";
+    }
+
+    if (!form.message.trim()) {
+      nextErrors.message = "Message is required.";
+    }
+
+    return nextErrors;
+  };
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const formElement = e.currentTarget;
+    const nextErrors = validateForm();
+
+    if (Object.keys(nextErrors).length > 0) {
+      setErrors(nextErrors);
+      setStatus("error");
+      setFeedback("Please fix the highlighted fields and try again.");
+      return;
+    }
+
     setStatus("sending");
     setFeedback("");
+    setErrors({});
 
     try {
       const response = await fetch(
@@ -107,8 +164,9 @@ export default function ContactForm() {
                   onChange={handleChange}
                   placeholder="John Doe"
                   required
-                  className={inputClass}
+                  className={`${inputClass} ${errors.fullName ? "border-red-500 focus:border-red-500" : ""}`}
                 />
+                {errors.fullName ? <p className="text-sm text-red-600">{errors.fullName}</p> : null}
               </div>
               <div className="flex flex-col gap-1.5">
                 <label className="text-sm font-medium text-gray-700">
@@ -121,8 +179,9 @@ export default function ContactForm() {
                   onChange={handleChange}
                   placeholder="John@gmail.com"
                   required
-                  className={inputClass}
+                  className={`${inputClass} ${errors.email ? "border-red-500 focus:border-red-500" : ""}`}
                 />
+                {errors.email ? <p className="text-sm text-red-600">{errors.email}</p> : null}
               </div>
             </div>
 
@@ -137,8 +196,9 @@ export default function ContactForm() {
                   value={form.phone}
                   onChange={handleChange}
                   placeholder="John@gmail.com"
-                  className={inputClass}
+                  className={`${inputClass} ${errors.phone ? "border-red-500 focus:border-red-500" : ""}`}
                 />
+                {errors.phone ? <p className="text-sm text-red-600">{errors.phone}</p> : null}
               </div>
               <div className="flex flex-col gap-1.5">
                 <label className="text-sm font-medium text-gray-700">
@@ -149,13 +209,14 @@ export default function ContactForm() {
                   value={form.service}
                   onChange={handleChange}
                   required
-                  className={inputClass}
+                  className={`${inputClass} ${errors.service ? "border-red-500 focus:border-red-500" : ""}`}
                 >
                   <option value="" disabled>Select a service</option>
                   {reasons.map((r) => (
                     <option key={r} value={r}>{r}</option>
                   ))}
                 </select>
+                {errors.service ? <p className="text-sm text-red-600">{errors.service}</p> : null}
               </div>
             </div>
 
@@ -170,8 +231,9 @@ export default function ContactForm() {
                 onChange={handleChange}
                 placeholder="How can we help you?"
                 required
-                className={inputClass}
+                className={`${inputClass} ${errors.subject ? "border-red-500 focus:border-red-500" : ""}`}
               />
+              {errors.subject ? <p className="text-sm text-red-600">{errors.subject}</p> : null}
             </div>
 
             {/* Message */}
@@ -186,8 +248,9 @@ export default function ContactForm() {
                 placeholder="Tell us about your project or training needs..."
                 required
                 rows={6}
-                className={inputClass}
+                className={`${inputClass} ${errors.message ? "border-red-500 focus:border-red-500" : ""}`}
               />
+              {errors.message ? <p className="text-sm text-red-600">{errors.message}</p> : null}
             </div>
 
             {/* Submit */}
