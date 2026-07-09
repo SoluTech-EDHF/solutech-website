@@ -103,7 +103,7 @@ export default function ContactForm() {
 
     try {
       const response = await fetch(
-        "https://formsubmit.co/c033bea95f4eba6bac9cc6ff5509e929",
+        "https://formsubmit.co/solutech547@gmail.com",
         {
           method: "POST",
           headers: {
