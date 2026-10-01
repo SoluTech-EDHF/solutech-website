@@ -1,0 +1,33 @@
+{
+  "default_branch": "main",
+  "branches": [
+    "dev",
+    "docs/update-readme",
+    "feat/images-and-seo",
+    "feat/landing-page",
+    "main",
+    "origin",
+    "repoguard/fixes-1790862868940",
+    "repoguard/fixes-1790945637087"
+  ],
+  "parent": {
+    "dev": "main",
+    "docs/update-readme": "main",
+    "feat/images-and-seo": "main",
+    "feat/landing-page": "main",
+    "main": null,
+    "origin": "main",
+    "repoguard/fixes-1790862868940": "main",
+    "repoguard/fixes-1790945637087": "main"
+  },
+  "order": [
+    "main",
+    "dev",
+    "docs/update-readme",
+    "feat/images-and-seo",
+    "feat/landing-page",
+    "origin",
+    "repoguard/fixes-1790862868940",
+    "repoguard/fixes-1790945637087"
+  ]
+}
