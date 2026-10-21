@@ -103,7 +103,7 @@ export default function ContactForm() {
 
     try {
       const response = await fetch(
-        "https://formsubmit.co/solutech547@gmail.com",
+        "https://formsubmit.co/f870a4c4feebc805f6603b4ae1cfced2",
         {
           method: "POST",
           headers: {
@@ -152,6 +152,7 @@ export default function ContactForm() {
             onSubmit={handleSubmit}
             className="flex flex-col gap-5"
           >
+            <input type="hidden" name="_template" value="table"/>
             {/* Row 1 */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="flex flex-col gap-1.5">
