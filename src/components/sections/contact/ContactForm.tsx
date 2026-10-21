@@ -118,7 +118,7 @@ export default function ContactForm() {
       }
 
       setStatus("success");
-      setFeedback("Thanks. Your message has been received, and we’ll get back to you within 24 hours.");
+      setFeedback("Thanks. Your message has been received, and we'll get back to you within 24 hours.");
       setForm({
         fullName: "",
         email: "",
