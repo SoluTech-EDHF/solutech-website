@@ -55,8 +55,8 @@ const inputClass =
 export default function ApplyForm() {
   const [cohortStatus, setCohortStatus] = useState<CohortStatus>({
     isOpen: true,
-    cohortTitle: "Cohort 10",
-    activeCohort: "cohort 10",
+    cohortTitle: "Cohort 3",
+    activeCohort: "cohort 3",
   });
   const [loadingStatus, setLoadingStatus] = useState(true);
 
@@ -87,8 +87,8 @@ export default function ApplyForm() {
         if (typeof data.isOpen === "boolean") {
           setCohortStatus({
             isOpen: data.isOpen,
-            cohortTitle: data.cohortTitle || data.activeCohort || "Cohort 10",
-            activeCohort: data.activeCohort || "cohort 10",
+            cohortTitle: data.cohortTitle || data.activeCohort || "Cohort 3",
+            activeCohort: data.activeCohort || "cohort 3",
           });
         }
       } catch (err) {
