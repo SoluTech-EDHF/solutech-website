@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const base = "https://solutech.com";
+  const base = "https://solutech-future.vercel.app";
   const pages = ["/", "/about", "/services", "/portfolio", "/contact"];
 
   return pages.map((path) => ({
