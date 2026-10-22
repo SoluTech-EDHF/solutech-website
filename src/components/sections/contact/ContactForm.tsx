@@ -87,7 +87,6 @@ export default function ContactForm() {
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const formElement = e.currentTarget;
     const nextErrors = validateForm();
 
     if (Object.keys(nextErrors).length > 0) {
@@ -102,23 +101,22 @@ export default function ContactForm() {
     setErrors({});
 
     try {
-      const response = await fetch(
-        "https://formsubmit.co/f870a4c4feebc805f6603b4ae1cfced2",
-        {
-          method: "POST",
-          headers: {
-            Accept: "application/json",
-          },
-          body: new FormData(formElement),
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
         },
-      );
+        body: JSON.stringify(form),
+      });
 
-      if (!response.ok) {
-        throw new Error("Failed to send message");
+      const result = await response.json();
+
+      if (!response.ok || result.error) {
+        throw new Error(result.error || "Failed to send message.");
       }
 
       setStatus("success");
-      setFeedback("Thanks. Your message has been received, and we'll get back to you within 24 hours.");
+      setFeedback("Thanks! Your message has been sent, and we'll get back to you within 24 hours.");
       setForm({
         fullName: "",
         email: "",
@@ -127,10 +125,13 @@ export default function ContactForm() {
         subject: "",
         message: "",
       });
-      formElement.reset();
-    } catch {
+    } catch (err: unknown) {
       setStatus("error");
-      setFeedback("We couldn't send your message right now. Please try again or email solutech547@gmail.com directly.");
+      setFeedback(
+        err instanceof Error
+          ? err.message
+          : "We couldn't send your message right now. Please try again or email solutech547@gmail.com directly."
+      );
     }
   };
 
@@ -148,12 +149,9 @@ export default function ContactForm() {
           </p>
 
           <form
-            action="https://formsubmit.co/f870a4c4feebc805f6603b4ae1cfced2"
-            method="POST"
             onSubmit={handleSubmit}
             className="flex flex-col gap-5"
           >
-            <input type="hidden" name="_template" value="table" />
             {/* Row 1 */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="flex flex-col gap-1.5">
@@ -201,7 +199,7 @@ export default function ContactForm() {
                   name="phone"
                   value={form.phone}
                   onChange={handleChange}
-                  placeholder="John@gmail.com"
+                  placeholder="+234 801 234 5678"
                   className={`${inputClass} ${errors.phone ? "border-red-500 focus:border-red-500" : ""}`}
                 />
                 {errors.phone ? (
@@ -275,7 +273,7 @@ export default function ContactForm() {
             <button
               type="submit"
               disabled={status === "sending"}
-              className="self-start inline-flex items-center gap-2 bg-[#006D5B] text-white px-6 py-3 rounded-xl text-base font-medium hover:bg-[#005a4a] transition-colors"
+              className="self-start cursor-pointer inline-flex items-center gap-2 bg-[#006D5B] text-white px-6 py-3 rounded-xl text-base font-medium hover:bg-[#005a4a] transition-colors disabled:opacity-50"
             >
               {status === "sending" ? "Sending..." : "Send Message"}
               <svg
