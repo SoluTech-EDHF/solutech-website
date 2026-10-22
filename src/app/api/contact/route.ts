@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { Resend } from "resend";
-import { renderContactEmailHtml } from "@/components/ContactEmailTemplate";
+import { renderContactEmailHtml } from "@/components/email/ContactEmailTemplate";
 
 export async function POST(request: Request) {
   try {
@@ -11,17 +11,22 @@ export async function POST(request: Request) {
     if (!fullName?.trim() || !email?.trim() || !message?.trim()) {
       return NextResponse.json(
         { error: "Please provide your name, email, and message." },
-        { status: 400 }
+        { status: 400 },
       );
     }
 
     const apiKey = process.env.RESEND_API_KEY;
 
     if (!apiKey || apiKey === "re_123456789") {
-      console.warn("[Contact Form] RESEND_API_KEY is missing or set to placeholder in environment variables.");
+      console.warn(
+        "[Contact Form] RESEND_API_KEY is missing or set to placeholder in environment variables.",
+      );
       return NextResponse.json(
-        { error: "Email service is not yet configured. Please set RESEND_API_KEY in .env.local" },
-        { status: 500 }
+        {
+          error:
+            "Email service is not yet configured. Please set RESEND_API_KEY in .env.local",
+        },
+        { status: 500 },
       );
     }
 
@@ -47,7 +52,10 @@ export async function POST(request: Request) {
 
     if (error) {
       console.error("Resend error:", error);
-      return NextResponse.json({ error: error.message || "Failed to send email" }, { status: 500 });
+      return NextResponse.json(
+        { error: error.message || "Failed to send email" },
+        { status: 500 },
+      );
     }
 
     return NextResponse.json({ success: true, id: data?.id });
@@ -55,7 +63,7 @@ export async function POST(request: Request) {
     console.error("Contact API error:", err);
     return NextResponse.json(
       { error: "An unexpected error occurred while sending your message." },
-      { status: 500 }
+      { status: 500 },
     );
   }
 }

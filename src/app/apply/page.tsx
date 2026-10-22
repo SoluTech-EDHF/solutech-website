@@ -16,13 +16,13 @@ export const metadata: Metadata = {
     "software engineering training",
   ],
   alternates: {
-    canonical: "https://solutech.com/apply",
+    canonical: "https://solutech-future.vercel.app/apply",
   },
   openGraph: {
     title: "Apply for Tech Training Cohort | SoluTech",
     description:
       "Join SoluTech's hands-on tech training cohorts in Nigeria. Master in-demand skills in Frontend Web Development, Backend Development, or UI/UX Design.",
-    url: "https://solutech.com/apply",
+    url: "https://solutech-future.vercel.app/apply",
     siteName: "SoluTech",
     type: "website",
     images: [
