@@ -14,13 +14,13 @@ export const metadata: Metadata = {
     "SoluTech consultation",
   ],
   alternates: {
-    canonical: "https://solutech.com/consultation",
+    canonical: "https://solutech-future.vercel.app/consultation",
   },
   openGraph: {
     title: "Book a Consultation | SoluTech",
     description:
       "Schedule a 1-on-1 strategy consultation with SoluTech. Discuss custom web development, UI/UX design, corporate training, or digital transformation.",
-    url: "https://solutech.com/consultation",
+    url: "https://solutech-future.vercel.app/consultation",
     siteName: "SoluTech",
     type: "website",
     images: [
