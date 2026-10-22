@@ -103,16 +103,8 @@ export default function ConsultationForm() {
   return (
     <div className="min-h-screen bg-gray-50">
       {/* Page header */}
-      <div className="bg-white border-b border-gray-200 py-8 text-center px-4">
-        <span className="inline-block px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-[#006D5B] bg-[#006D5B]/10 rounded-full mb-2">
-          1-on-1 Strategy Session
-        </span>
-        <h1 className="text-2xl sm:text-3xl font-extrabold text-gray-900">
-          Book a Free Consultation
-        </h1>
-        <p className="mt-2 text-sm text-gray-500 max-w-md mx-auto">
-          Schedule a time with our digital transformation experts to discuss your project needs.
-        </p>
+      <div className="bg-white border-b border-gray-200 py-5 text-center">
+        <h1 className="text-xl font-bold text-gray-900">Consultation Form</h1>
       </div>
 
       <div className="max-w-3xl mx-auto px-6 py-12">
@@ -125,7 +117,7 @@ export default function ConsultationForm() {
               Consultation Scheduled!
             </h2>
             <p className="text-gray-600 max-w-lg mx-auto mb-6">
-              Thank you, <span className="font-semibold text-gray-900">{form.firstName}</span>. 
+              Thank you, <span className="font-semibold text-gray-900">{form.firstName}</span>.
               We have received your consultation request for{" "}
               <span className="font-semibold text-[#006D5B]">{form.service}</span> on{" "}
               <span className="font-semibold text-gray-900">{form.date}</span> at{" "}
@@ -155,7 +147,7 @@ export default function ConsultationForm() {
             </div>
           </div>
         ) : (
-          <form onSubmit={handleSubmit} className="flex flex-col gap-10 bg-white p-6 sm:p-10 rounded-2xl border border-gray-200 shadow-sm">
+          <form onSubmit={handleSubmit} className="flex flex-col gap-10">
             {/* Error banner */}
             {errorMessage && (
               <div className="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-xl text-sm flex items-start gap-2">
@@ -166,141 +158,69 @@ export default function ConsultationForm() {
 
             {/* Personal Information */}
             <div className="flex flex-col gap-6">
-              <h2 className="text-xl font-bold text-gray-900 border-b border-gray-100 pb-3">
-                1. Personal Information
-              </h2>
+              <h2 className="text-xl font-bold text-gray-900">Personal Information</h2>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                 <div className="flex flex-col gap-1.5">
-                  <label className="text-sm font-medium text-gray-700">
-                    First Name <span className="text-red-500">*</span>
-                  </label>
-                  <input
-                    name="firstName"
-                    value={form.firstName}
-                    onChange={handleChange}
-                    placeholder="John"
-                    required
-                    className={inputClass}
-                  />
+                  <label className="text-sm font-medium text-gray-700">First Name</label>
+                  <input name="firstName" value={form.firstName} onChange={handleChange}
+                    placeholder="John" required className={inputClass} />
                 </div>
                 <div className="flex flex-col gap-1.5">
                   <label className="text-sm font-medium text-gray-700">Last Name</label>
-                  <input
-                    name="lastName"
-                    value={form.lastName}
-                    onChange={handleChange}
-                    placeholder="Doe"
-                    className={inputClass}
-                  />
+                  <input name="lastName" value={form.lastName} onChange={handleChange}
+                    placeholder="Doe" className={inputClass} />
                 </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                 <div className="flex flex-col gap-1.5">
-                  <label className="text-sm font-medium text-gray-700">
-                    Email Address <span className="text-red-500">*</span>
-                  </label>
-                  <input
-                    name="email"
-                    type="email"
-                    value={form.email}
-                    onChange={handleChange}
-                    placeholder="John@gmail.com"
-                    required
-                    className={inputClass}
-                  />
+                  <label className="text-sm font-medium text-gray-700">Email</label>
+                  <input name="email" type="email" value={form.email} onChange={handleChange}
+                    placeholder="John@gmail.com" required className={inputClass} />
                 </div>
                 <div className="flex flex-col gap-1.5">
                   <label className="text-sm font-medium text-gray-700">Phone Number</label>
-                  <input
-                    name="phone"
-                    value={form.phone}
-                    onChange={handleChange}
-                    placeholder="+234 707 743 5983"
-                    className={inputClass}
-                  />
+                  <input name="phone" value={form.phone} onChange={handleChange}
+                    placeholder="+234 707 743 5983" className={inputClass} />
                 </div>
               </div>
 
               <div className="flex flex-col gap-1.5">
-                <label className="text-sm font-medium text-gray-700">Company / Organization Name</label>
-                <input
-                  name="company"
-                  value={form.company}
-                  onChange={handleChange}
-                  placeholder="e.g. SoluTech Enterprises"
-                  className={inputClass}
-                />
+                <label className="text-sm font-medium text-gray-700">Company Name</label>
+                <input name="company" value={form.company} onChange={handleChange}
+                  placeholder="SoluTech Organisation" className={inputClass} />
               </div>
             </div>
 
             {/* Service Details */}
             <div className="flex flex-col gap-6">
-              <h2 className="text-xl font-bold text-gray-900 border-b border-gray-100 pb-3">
-                2. Service Selection
-              </h2>
+              <h2 className="text-xl font-bold text-gray-900">Service Details</h2>
               <div className="flex flex-col gap-1.5">
-                <label className="text-sm font-medium text-gray-700">
-                  Service Type <span className="text-red-500">*</span>
-                </label>
-                <select
-                  name="service"
-                  value={form.service}
-                  onChange={handleChange}
-                  required
-                  className={inputClass}
-                >
-                  <option value="" disabled>
-                    Select a service
-                  </option>
-                  {services.map((s) => (
-                    <option key={s} value={s}>
-                      {s}
-                    </option>
-                  ))}
+                <label className="text-sm font-medium text-gray-700">Service Type</label>
+                <select name="service" value={form.service} onChange={handleChange}
+                  required className={inputClass}>
+                  <option value="" disabled>Select a service</option>
+                  {services.map((s) => <option key={s} value={s}>{s}</option>)}
                 </select>
               </div>
             </div>
 
             {/* Preferred Schedule */}
             <div className="flex flex-col gap-6">
-              <h2 className="text-xl font-bold text-gray-900 border-b border-gray-100 pb-3">
-                3. Preferred Schedule
-              </h2>
+              <h2 className="text-xl font-bold text-gray-900">Preferred Schedule</h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                 <div className="flex flex-col gap-1.5">
-                  <label className="text-sm font-medium text-gray-700">
-                    Preferred Date <span className="text-red-500">*</span>
-                  </label>
-                  <input
-                    name="date"
-                    type="date"
-                    value={form.date}
-                    onChange={handleChange}
-                    required
-                    className={inputClass}
-                  />
+                  <label className="text-sm font-medium text-gray-700">Preferred Date</label>
+                  <input name="date" type="date" value={form.date} onChange={handleChange}
+                    placeholder="mm/dd/yyy" required className={inputClass} />
                 </div>
                 <div className="flex flex-col gap-1.5">
-                  <label className="text-sm font-medium text-gray-700">
-                    Preferred Time <span className="text-red-500">*</span>
-                  </label>
-                  <select
-                    name="time"
-                    value={form.time}
-                    onChange={handleChange}
-                    required
-                    className={inputClass}
-                  >
-                    <option value="" disabled>
-                      Select a time
-                    </option>
-                    {times.map((t) => (
-                      <option key={t} value={t}>
-                        {t}
-                      </option>
-                    ))}
+                  <label className="text-sm font-medium text-gray-700">Preferred Time</label>
+                  <select name="time" value={form.time} onChange={handleChange}
+                    required className={inputClass}>
+                    <option value="" disabled>Select a time</option>
+                    {times.map((t) => <option key={t} value={t}>{t}</option>)}
                   </select>
                 </div>
               </div>
@@ -308,23 +228,18 @@ export default function ConsultationForm() {
 
             {/* Additional Information */}
             <div className="flex flex-col gap-1.5">
-              <label className="text-sm font-medium text-gray-700">Project Details or Requirements</label>
-              <textarea
-                name="info"
-                value={form.info}
-                onChange={handleChange}
-                placeholder="Tell us more about your project goals, timelines, or specific requirements..."
-                rows={5}
-                className={inputClass}
-              />
+              <label className="text-sm font-medium text-gray-700">Additional Information</label>
+              <textarea name="info" value={form.info} onChange={handleChange}
+                placeholder="Tell us more about your project or any specific requirement...."
+                rows={6} className={inputClass} />
             </div>
 
             {/* Buttons */}
-            <div className="flex flex-col sm:flex-row gap-4 pt-2">
+            <div className="flex flex-col sm:flex-row gap-4">
               <button
                 type="submit"
                 disabled={status === "submitting"}
-                className="flex-1 bg-[#006D5B] text-white py-3.5 px-6 rounded-xl text-base font-semibold hover:bg-[#005a4a] transition-colors disabled:opacity-50 flex items-center justify-center gap-2"
+                className="flex-1 bg-[#006D5B] text-white py-3 px-6 rounded-xl text-base font-medium hover:bg-[#005a4a] transition-colors"
               >
                 {status === "submitting" ? (
                   <>
@@ -332,17 +247,18 @@ export default function ConsultationForm() {
                     Scheduling Consultation...
                   </>
                 ) : (
-                  "Schedule Consultation →"
+                  "Schedule Consultation"
                 )}
               </button>
               <button
                 type="button"
                 onClick={() => setForm(empty)}
-                className="sm:w-auto px-8 py-3.5 border border-gray-300 text-gray-700 rounded-xl text-base font-medium hover:bg-gray-50 transition-colors"
+                className="sm:w-auto px-8 py-3 border border-gray-300 text-gray-800 rounded-xl text-base font-medium hover:bg-gray-100 transition-colors"
               >
                 Clear Form
               </button>
             </div>
+
           </form>
         )}
       </div>
