@@ -53,8 +53,8 @@ export async function GET() {
     return NextResponse.json({
       status: "success",
       isOpen: true,
-      activeCohort: "cohort 10",
-      cohortTitle: "Cohort 10",
+      activeCohort: "cohort 3",
+      cohortTitle: "Cohort 3",
       isMock: true,
     });
   }
@@ -77,8 +77,8 @@ export async function GET() {
     return NextResponse.json({
       status: "fallback",
       isOpen: true,
-      activeCohort: "cohort 10",
-      cohortTitle: "Cohort 10",
+      activeCohort: "cohort 3",
+      cohortTitle: "Cohort 3",
       error: "Unable to verify live status, falling back to open.",
     });
   }
