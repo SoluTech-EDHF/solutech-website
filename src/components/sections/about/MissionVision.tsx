@@ -17,7 +17,7 @@ const items = [
         <circle cx="12" cy="12" r="3" />
       </svg>
     ),
-    title: "Our Vission",
+    title: "Our Vision",
     description:
       "To be the leading technology partner and training provider, recognized for excellence, innovation, and our commitment to creating positive impact in the digital world.",
   },
