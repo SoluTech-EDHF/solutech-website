@@ -12,10 +12,24 @@ on:
       - dev
 
 jobs:
+  repoguard-security-scan:
+    name: RepoGuard Pre-Execution Security Gate
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v6
+      - name: Run RepoGuard Security Check
+        uses: ALADETAN-IFE/repoguard-action@cc10d86fc9bae100f3f722ec7420946e61aeffc9 # v1
+        with:
+          minimum-severity: medium
+          fail-on: high
   # ------------------------
   # 1️⃣ BUILD & CHECK JOB
   # ------------------------
   build:
+    needs: [repoguard-security-scan]
     name: Build Frontend
     runs-on: ubuntu-latest
 
