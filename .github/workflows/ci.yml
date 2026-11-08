@@ -21,7 +21,7 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v6
       - name: Run RepoGuard Security Check
-        uses: ALADETAN-IFE/repoguard-action@v1
+        uses: ALADETAN-IFE/repoguard-action@4436f1e184cbbb7eca932269f8cc8fc5e31ddb2a # v1
         with:
           minimum-severity: medium
           fail-on: high
