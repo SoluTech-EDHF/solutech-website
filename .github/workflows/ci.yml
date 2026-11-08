@@ -1,7 +1,6 @@
 name: Check Pipeline
-
-on:
-  workflow_dispatch:
+'on':
+  workflow_dispatch: null
   push:
     branches:
       - main
@@ -10,34 +9,39 @@ on:
     branches:
       - main
       - dev
-
 jobs:
-  # ------------------------
-  # 1️⃣ BUILD & CHECK JOB
-  # ------------------------
+  repoguard-security-scan:
+    name: RepoGuard Pre-Execution Security Gate
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+      - name: Run RepoGuard Security Check
+        uses: ALADETAN-IFE/repoguard-action@v1
+        with:
+          minimum-severity: medium
+          fail-on: high
   build:
     name: Build Frontend
     runs-on: ubuntu-latest
-
     steps:
       - name: Checkout Code
         uses: actions/checkout@v4
-
       - name: Install pnpm
         uses: pnpm/action-setup@v2
         with:
           version: 10
-
       - name: Install Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 22
-
       - name: Install Dependencies
         run: pnpm install
-
       - name: Lint with ESLint
         run: pnpm run lint
-
       - name: Build Application
         run: pnpm run build
+    needs:
+      - repoguard-security-scan
