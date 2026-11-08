@@ -2,13 +2,13 @@ import Image from "next/image";
 
 const team = [
   { name: "Grace Babafemi", role: "CEO & Founder", title: "Full Stack Developer", image: "/images/team/grace-babafemi.png" },
-  { name: "Priscilla Ijomah", role: "CO Founder", title: "Product Designer", image: "/images/team/priscilla-ijomah.jpg" },
-  { name: "Ibrahim Olanrewaju", role: "CO Founder", title: "Backend Developer", image: "/images/team/ibraham-olanrewaju.png" },
-  { name: "Sanni Fortune", role: "CO Founder", title: "Full Stack Developer", image: "/images/team/sanni-fortune.png" },
-  { name: "Fortune Aladetan", role: "CO Founder", title: "Full Stack Developer", image: null },
-  { name: "Christiana.O. Omole", role: "CO Founder", title: "Product Designer", image: "/images/team/christiana-o-omole.png" },
-  { name: "Ifeoluwa Adenekan", role: "CO Founder", title: "Strategic & Communication Officer", image: "/images/team/ifeoluwa-adenekan.png" },
-  { name: "Omotolani Adele", role: "CO Founder", title: "Full Stack Developer", image: "/images/team/omotalni-adele.png" },
+  { name: "Priscilla Ijomah", role: "Designer", title: "Product Designer", image: "/images/team/priscilla-ijomah.jpg" },
+  { name: "Ibrahim Olanrewaju", role: "Engineer", title: "Backend Developer", image: "/images/team/ibraham-olanrewaju.png" },
+  { name: "Sanni Fortune", role: "Engineer", title: "Full Stack Developer", image: "/images/team/sanni-fortune.png" },
+  { name: "Fortune Ife Aladetan", role: "Engineer", title: "Full Stack Developer", image: "/images/team/Fortune-Ife.png" },
+  { name: "Christiana O. Omole", role: "Designer", title: "Product Designer", image: "/images/team/christiana-o-omole.png" },
+  { name: "Ifeoluwa Adenekan", role: "SCO", title: "Strategic & Communication Officer", image: "/images/team/ifeoluwa-adenekan.png" },
+  { name: "Omotolani Adele", role: "Engineer", title: "Full Stack Developer", image: "/images/team/omotalni-adele.png" },
 ];
 
 export default function Team() {

@@ -1,1 +1,56 @@
 
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+      - dev
+  pull_request:
+    branches:
+      - main
+      - dev
+
+jobs:
+  repoguard-security-scan:
+    name: RepoGuard Pre-Execution Security Gate
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v6
+      - name: Run RepoGuard Security Check
+        uses: ALADETAN-IFE/repoguard-action@cc10d86fc9bae100f3f722ec7420946e61aeffc9 # v1
+        with:
+          minimum-severity: medium
+          fail-on: high
+  # ------------------------
+  # 1️⃣ BUILD & CHECK JOB
+  # ------------------------
+  build:
+    needs: [repoguard-security-scan]
+    name: Build Frontend
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Install pnpm
+        uses: pnpm/action-setup@v2
+        with:
+          version: 10
+
+      - name: Install Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install Dependencies
+        run: pnpm install
+
+      - name: Lint with ESLint
+        run: pnpm run lint
+
+      - name: Build Application
+        run: pnpm run build
