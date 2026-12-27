@@ -49,10 +49,10 @@ export default function TrainingPrograms() {
             ))}
           </ul>
           <Link
-            href="/contact"
+            href="/apply"
             className="inline-flex items-center gap-2 text-[#006D5B] font-medium text-base hover:underline"
           >
-            Inquire About Training <span aria-hidden>→</span>
+            Apply for Cohort Training <span aria-hidden>→</span>
           </Link>
         </div>
 
