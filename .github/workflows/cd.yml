@@ -5,19 +5,40 @@ on:
   push:
     branches:
       - main
-      
+
 jobs:
- 
+  # ------------------------
+  # 1️⃣ SECURITY GATE
+  # ------------------------
+  repoguard-security-scan:
+    name: RepoGuard Pre-Execution Security Gate
+    if: |
+      github.ref == 'refs/heads/main' &&
+      github.repository == 'SoluTech-EDHF/solutech-website'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v6
+      - name: Run RepoGuard Security Check
+        uses: ALADETAN-IFE/repoguard-action@ace200635ada2d8db1bad375628dca051cad7cd1 # v1
+        with:
+          minimum-severity: medium
+          fail-on: high
+
   # ------------------------
   # 2️⃣ MIRROR JOB
+  # Waits for the security gate, then for approval on the
+  # "production" environment before any deploy step runs.
   # ------------------------
   mirror:
     name: Mirror to Deploy Repo
+    needs: [repoguard-security-scan]
+    environment: production
     if: |
-      github.event_name == 'push' &&
-      (github.ref == 'refs/heads/main') &&
+      github.ref == 'refs/heads/main' &&
       github.repository == 'SoluTech-EDHF/solutech-website'
-
     runs-on: ubuntu-latest
 
     steps:
@@ -67,7 +88,7 @@ jobs:
           git config --unset-all http.https://github.com/.extraheader || true
 
           # 2. Remove remote if it exists (prevents error on retries)
-          git remote remove deploy || true 
+          git remote remove deploy || true
 
           # 3. Add the remote with the token
           git remote add deploy https://x-access-token:${TOKEN}@github.com/SoluTech-Deploy/Solutech-Website-Deploy.git
@@ -78,4 +99,3 @@ jobs:
           # 5. Use --force to overwrite the remote history
           echo "Pushing to personal repo..."
           git push deploy ${{ github.ref_name }} --force
-
