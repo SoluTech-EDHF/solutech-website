@@ -46,6 +46,7 @@ jobs:
         uses: actions/checkout@v7
         with:
           fetch-depth: 0
+          persist-credentials: false
 
       - name: Verify DEPLOY_TOKEN exists
         env:
@@ -83,9 +84,8 @@ jobs:
         env:
           TOKEN: ${{ secrets.DEPLOY_TOKEN }}
         run: |
-          # 1. CRITICAL: Clear the internal GitHub Actions auth header
-          # This prevents the default GITHUB_TOKEN from overriding your PAT
-          git config --unset-all http.https://github.com/.extraheader || true
+          # 1. Checkout persists the workflow token beside .git/config on v6+.
+          # persist-credentials: false keeps that token from overriding DEPLOY_TOKEN.
 
           # 2. Remove remote if it exists (prevents error on retries)
           git remote remove deploy || true
