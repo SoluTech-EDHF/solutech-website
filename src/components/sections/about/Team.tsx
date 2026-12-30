@@ -34,7 +34,8 @@ export default function Team() {
                     alt={member.name}
                     fill
                     sizes="144px"
-                    className={`object-cover ${member?.height ? `h-[${member.height}]!` : ""}`}
+                    className="object-cover"
+                    style={member.height ? { height: member.height, bottom: "auto" } : undefined}
                   />
                 </div>
               ) : (
